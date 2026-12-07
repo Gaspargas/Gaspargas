@@ -32,6 +32,7 @@ jobs:
           node-version: '20'
       - name: Remove progress bar
         run: |
+          sudo chown -R "$USER" dist   # snk runs in Docker and writes files as root
           npm install --no-save jsdom
           node .github/scripts/remove-progress-bar.js
 
